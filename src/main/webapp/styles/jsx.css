@@ -1,0 +1,131 @@
+/*
+    Copyright 2008-2022
+        Matthias Ehmann,
+        Michael Gerhaeuser,
+        Carsten Miller,
+        Bianca Valentin,
+        Andreas Walter,
+        Alfred Wassermann,
+        Peter Wilfahrt
+    This file is part of JSXGraph.
+    JSXGraph is free software dual licensed under the GNU LGPL or MIT License.
+    You can redistribute it and/or modify it under the terms of the
+      * GNU Lesser General Public License as published by
+        the Free Software Foundation, either version 3 of the License, or
+        (at your option) any later version
+      OR
+      * MIT License: https://github.com/jsxgraph/jsxgraph/blob/master/LICENSE.MIT
+    JSXGraph is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Lesser General Public License for more details.
+    You should have received a copy of the GNU Lesser General Public License and
+    the MIT License along with JSXGraph. If not, see <http://www.gnu.org/licenses/>
+    and <http://opensource.org/licenses/MIT/>.
+ */
+
+/* Graph container */
+.graph {
+    background: #84c7d1;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    float: none !important;
+    margin: 0 !important;
+}
+
+.jxgbox {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-style: solid;
+    border-width: 2px;
+    border-color: #ff8a3d;
+    border-radius: 0.8rem;
+    margin: 0;
+    -webkit-border-radius: 0.8rem;
+    -ms-touch-action: none;
+}
+
+.jxgbox svg text {
+    cursor: default;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.JXGtext {
+    font-family: "Gill Sans", system-ui, sans-serif;
+    background-color: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+.JXGinfobox {
+    border-style: none;
+    border-width: 0;
+    border-color: black;
+}
+
+/* CSS attributes will (permantely) overwrite attributes set in JSXGraph */
+.JXGimage {
+    /* opacity: 1.0; */
+}
+.JXGimageHighlight {
+    /* opacity: 0.6; */
+}
+
+/* CSS rules for the navigation bar */
+.JXG_navigation {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    z-index: 100;
+    background-color: transparent;
+    padding: 2px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.JXG_navigation_button {
+    color: rgba(255, 138, 61, 0.6);
+}
+
+.JXG_navigation_button:hover {
+    border-radius: 2px;
+    background: rgba(255, 138, 61, 0.3);
+}
+
+/* CSS rules for the wrapping div in fullscreen mode */
+
+.JXG_wrap_private:-moz-full-screen {
+    background-color: #d1ecf0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.JXG_wrap_private:-webkit-full-screen {
+    background-color: #d1ecf0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.JXG_wrap_private:fullscreen {
+    background-color: #d1ecf0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.JXG_wrap_private:-ms-fullscreen {
+    background-color: #d1ecf0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,112 @@
+/* Error message block */
+#error-message-block {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    max-width: 90%;
+    padding: 2rem;
+    z-index: 1000;
+    background: #84c7d1;
+    text-align: center;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+#error-message {
+    font-size: 1.1rem;
+    color: #c0392b;
+    font-weight: 500;
+}
+
+#close-error-button {
+    background: #f5bcc5;
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+    border: 0.1rem dashed #213b4c;
+    border-radius: 0.7rem;
+    color: #163041;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#close-error-button:hover {
+    background: #ffb3c1;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+/* General buttons */
+button {
+    border: none;
+    border-radius: 0.7rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.action-button {
+    background: #f5bcc5;
+    color: #163041;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border: 0.1rem dashed #213b4c;
+    border-radius: 0.7rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.action-button:hover {
+    background: #ffb3c1;
+}
+
+.action-button:active {
+    background: #ff9999;
+    transform: translateY(1px);
+}
+
+/* PrimeFaces button overrides */
+.ui-button {
+    background: #f5bcc5 !important;
+    color: #163041 !important;
+    border: 0.1rem dashed #213b4c !important;
+    border-radius: 0.7rem !important;
+    font-weight: 600 !important;
+}
+
+.ui-button:hover {
+    background: #ffb3c1 !important;
+}
+
+.ui-button-text {
+    color: #163041 !important;
+}
+
+/* Link styling */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Text colors for results */
+.text-green { 
+    color: #2d8a4e; 
+    font-weight: 600;
+}
+
+.text-red { 
+    color: #c0392b; 
+    font-weight: 600;
+}

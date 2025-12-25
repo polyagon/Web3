@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+
+<!--suppress CheckTagEmptyBody -->
+<html xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns="http://www.w3.org/1999/xhtml">
+
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>Lab 3</title>
+    <link rel="stylesheet" type="text/css" href="styles/body.css"/>
+    <link rel="stylesheet" type="text/css" href="styles/header.css"/>
+    <link rel="stylesheet" type="text/css" href="styles/user_input.css"/>
+    <link rel="stylesheet" type="text/css" href="styles/table.css"/>
+    <link rel="stylesheet" type="text/css" href="styles/other.css"/>
+    <link rel="stylesheet" type="text/css" href="styles/jsx.css"/>
+</h:head>
+<h:body>
+    <div id="error-message-block" style="display: none;">
+        <span id="error-message"></span>
+        <button class="action-button" id="close-error-button" onclick="app.hideErrorMessage();">Close</button>
+    </div>
+    <div class="header">
+        <h1>Козицкая Полина</h1>
+        <h3>P3219 / 408809</h3>
+    </div>
+    <div class="all">
+        <div class="controller">
+            <label id="controller-title">Control pane</label>
+            <h:form id="user-request">
+                <p:remoteCommand name="makeUserRequest" action="#{client.makeUserRequest}"
+                                 update="results-table script"/>
+                <p:remoteCommand name="makeRemoteRequest" action="#{client.makeRemoteRequest}"
+                                 update="results-table script"/>
+
+                <div class="x-input">
+                    <p:outputLabel styleClass="x-label" value="X"/>
+                    <div class="slider-container">
+                        <p:inputText id="x-value" value="#{client.coordinates.x}" styleClass="x-display"/>
+                        <p:slider for="x-value" minValue="-5" maxValue="5" step="0.1" styleClass="x-slider"/>
+                    </div>
+                </div>
+                <div class="y-input">
+                    <p:outputLabel styleClass="y-label" value="Y"/>
+                    <p:inputText id="y-value" styleClass="y-value" value="#{client.coordinates.y}" required="true"/>
+                </div>
+                <div class="r-input">
+                    <p:outputLabel styleClass="r-label" value="R"/>
+                    <p:inputText id="r-value" styleClass="r-value" value="#{client.coordinates.r}"
+                                 onchange="onChangeRValue()" required="true"/>
+                </div>
+                <div class="submit-button-block">
+                    <p:commandButton styleClass="action-button submit-button" type="submit" id="submit-button"
+                                     onclick="app.processRequest();" value="Check"/>
+                </div>
+            </h:form>
+        </div>
+        <div class="graph">
+            <div id="jxgbox" style="height: 350px; width: 350px;"></div>
+        </div>
+        <div class="results">
+            <h:dataTable id="results-table" value="#{client.points}" var="point"
+                         columnClasses="x-column,y-column,r-column,time-column,res-column">
+                <h:column>
+                    <f:facet name="header">X</f:facet>
+                    <h:outputText value="#{point.x}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Y</f:facet>
+                    <h:outputText value="#{point.y}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">R</f:facet>
+                    <h:outputText value="#{point.r}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Current Time</f:facet>
+                    <h:outputText value="#{point.currentTime}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Result</f:facet>
+                    <h:outputText value="#{point.result ? 'ok' : 'miss'}"
+                                  styleClass="#{point.result ? 'text-green' : 'text-red'}"/>
+                </h:column>
+            </h:dataTable>
+            <div id="clear-button-block">
+                <p:commandButton id="clear-button" styleClass="action-button" action="#{client.clear()}"
+                                 title="Clear" update="results-table script"/>
+                <h:link outcome="goToIndex">
+                    <h:commandButton id="toIndex" styleClass="action-button" value="Go To index"/>
+                </h:link>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript" src="js/jsxgraphcore.js"></script>
+    <script type="text/javascript" src="js/graph.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+    <h:panelGroup id="script">
+        <h:outputScript>
+            function updatePoints() {
+            if (board !== undefined) {
+            points = [
+            <ui:repeat value="#{client.points}" var="point">
+                {x: #{point.x}, y: #{point.y}, r: #{point.r}, result: #{point.result}},
+            </ui:repeat>
+            ];
+            console.log(points);
+            onChangeRValue();
+            }
+            console.log("Points updated")
+            }
+            updatePoints();
+        </h:outputScript>
+    </h:panelGroup>
+</h:body>
+</html>

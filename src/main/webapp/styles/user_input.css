@@ -1,0 +1,237 @@
+/* Controller panel */
+.controller {
+    background: #84c7d1;
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+#controller-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #213b4c;
+    display: block;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Input rows */
+.x-input,
+.y-input,
+.r-input {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    position: static;
+}
+
+.x-input .x-label,
+.y-input .y-label,
+.r-input .r-label {
+    min-width: 40px;
+}
+
+.x-label,
+.y-label,
+.r-label {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #213b4c;
+    text-align: right;
+    position: static;
+    top: auto;
+    left: auto;
+}
+
+/* Input fields */
+.x-value,
+.y-value,
+.r-value {
+    font-size: 1.1rem;
+    padding: 0.6rem 0.9rem;
+    width: 100%;
+    max-width: 200px;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(22, 48, 65, 0.15);
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    position: static;
+    top: auto;
+    left: auto;
+    color: #163041;
+}
+
+.x-value:focus,
+.y-value:focus,
+.r-value:focus {
+    border-color: #ff8a3d;
+    box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.18);
+    background-color: #ffffff;
+}
+
+/* PrimeFaces spinner override */
+.ui-spinner {
+    display: inline-flex !important;
+    align-items: center !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: 200px !important;
+}
+
+.ui-spinner-input {
+    font-size: 1.1rem !important;
+    padding: 0.6rem 0.9rem !important;
+    border-radius: 0.6rem 0 0 0.6rem !important;
+    border: 1px solid rgba(22, 48, 65, 0.15) !important;
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    color: #163041 !important;
+    width: 100px !important;
+    height: 2.5rem !important;
+}
+
+.ui-spinner-input:focus {
+    border-color: #ff8a3d !important;
+    box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.18) !important;
+}
+
+.ui-spinner-button {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #f5bcc5 !important;
+    border: 1px solid rgba(22, 48, 65, 0.15) !important;
+    border-left: none !important;
+    width: 2rem !important;
+    height: 2.5rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+}
+
+.ui-spinner-button:first-of-type {
+    border-radius: 0 !important;
+}
+
+.ui-spinner-button:last-of-type {
+    border-radius: 0 0.6rem 0.6rem 0 !important;
+}
+
+.ui-spinner-button:hover {
+    background: #ff8a3d !important;
+}
+
+.ui-spinner-button .ui-icon {
+    position: static !important;
+    margin: 0 auto !important;
+}
+
+/* Slider container */
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+    max-width: 250px;
+}
+
+/* X value display */
+.x-display {
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.8rem !important;
+    width: 70px !important;
+    text-align: center !important;
+    border-radius: 0.6rem !important;
+    border: 1px solid rgba(22, 48, 65, 0.15) !important;
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    color: #163041 !important;
+}
+
+/* PrimeFaces slider override */
+.x-slider,
+.ui-slider {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(22, 48, 65, 0.15) !important;
+    border-radius: 0.5rem !important;
+    height: 10px !important;
+    position: relative !important;
+}
+
+.ui-slider-horizontal {
+    height: 10px !important;
+}
+
+.ui-slider-handle {
+    background: #ff8a3d !important;
+    border: 2px solid #fff !important;
+    border-radius: 50% !important;
+    width: 22px !important;
+    height: 22px !important;
+    top: -7px !important;
+    margin-left: -11px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 8px rgba(255, 138, 61, 0.4) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.ui-slider-handle:hover {
+    transform: scale(1.15) !important;
+    box-shadow: 0 4px 12px rgba(255, 138, 61, 0.5) !important;
+}
+
+.ui-slider-range {
+    background: linear-gradient(90deg, #f5bcc5, #ff8a3d) !important;
+    border-radius: 0.5rem !important;
+}
+
+/* Submit button block */
+.submit-button-block {
+    position: static;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.submit-button {
+    background: #f5bcc5;
+    width: 100%;
+    max-width: 200px;
+    height: 3rem;
+    font-size: 1.2rem;
+    border: 0.1rem dashed #213b4c;
+    border-radius: 0.9rem;
+    color: #163041;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.submit-button:hover {
+    background: #ffb3c1;
+}
+
+.submit-button:active {
+    background: #ff9999;
+    transform: translateY(1px);
+}
+
+.submit-button:disabled {
+    background-color: #a0a0a0;
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Remove old positioning */
+.invisible {
+    display: none;
+}
